@@ -98,7 +98,7 @@ function monthView() {
   const s = data.summary, over = s.living > s.budget, pct = Math.min(100, s.living / s.budget * 100);
   const max = data.cats[0]?.a || 1;
   const cats = data.cats.map((c, i) => `<div class="cr" data-c="${i}"><span class="cl">${c.e} ${esc(c.c)}</span><div class="cb"><div style="width:${Math.max(3, c.a / max * 100)}%;background:${COLS[i % COLS.length]}"></div></div><span class="ca">${nf(c.a)}<small>${c.n} 筆 ›</small></span></div>
-    <div class="det" id="det${i}">${c.list.map((r) => `<div class="rr"><span class="rd">${md(r.d)}</span><span class="rn">${esc(r.n)}</span><span class="ra">${nf(r.a)}</span></div>`).join("")}</div>`).join("");
+    <div class="det" id="det${i}">${c.list.map((r) => `<div class="rr"><span class="rd">${md(r.d)}</span><span class="rn">${esc(r.n)}${r.p ? `<small>🛍️ 另有代購 ${nf(r.p)}(不算)</small>` : ""}</span><span class="ra">${nf(r.a)}</span></div>`).join("")}</div>`).join("");
   const first = new Date(ym + "-01T00:00:00").getDay();
   const vals = Object.values(data.days); const dmax = Math.max(1, ...vals);
   const lvl = (v) => !v ? "#F3EDE0" : v < dmax * .1 ? "#F6DA7A" : v < dmax * .3 ? "#D4A017" : v < dmax * .6 ? "#B5523B" : "#7A2E20";
@@ -124,7 +124,7 @@ function monthView() {
 }
 function row(r) {
   const sign = r.k === "income" ? "+" : r.k === "transfer" ? "" : "-";
-  return `<div class="rr"><span class="rd">${md(r.d)}</span><span class="rn">${esc(r.n)}<small>${r.e} ${esc(r.c)}</small></span><span class="ra ${r.k === "income" ? "pos" : r.k === "expense" ? "neg" : ""}">${sign}${nf(r.a)}</span></div>`;
+  return `<div class="rr"><span class="rd">${md(r.d)}</span><span class="rn">${esc(r.n)}<small>${r.e} ${esc(r.c)}${r.p ? `・🛍️ 代購 ${nf(r.p)}` : ""}</small></span><span class="ra ${r.k === "income" ? "pos" : r.k === "expense" ? "neg" : ""}">${sign}${nf(r.a)}</span></div>`;
 }
 function trendView() {
   const t = data.trend.slice(-span), mx = Math.max(1, ...t.map((x) => x.living + x.fixed));
