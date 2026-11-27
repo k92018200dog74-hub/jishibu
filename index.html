@@ -47,6 +47,10 @@ h3{margin:0;font-weight:400;font-size:18px;display:flex;justify-content:space-be
 .tabs button{background:none;border:0;font:inherit;font-size:12px;color:var(--sub);display:grid;gap:2px;justify-items:center}.tabs button b{font-size:20px;font-weight:400}.tabs button.on{color:var(--green)}
 .msg{text-align:center;color:var(--sub);padding:40px 10px;font-size:15px;line-height:1.7}
 [hidden]{display:none!important}
+.wf{display:grid;grid-template-columns:52px 1fr 76px;gap:8px;align-items:center;font-size:14px}.wf span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.wb{height:14px}.wb div{height:100%;border-radius:7px}
+.tag{display:inline-block;background:#FDECE8;color:#B5523B;border-radius:999px;padding:2px 10px;font-size:12px}.tag.ok{background:#E7F1EB;color:#2F6B4F}
+.more{background:none;border:0;font:inherit;color:#2F6B4F;font-size:14px;padding:8px}
 </style>
 </head>
 <body>
@@ -57,8 +61,8 @@ h3{margin:0;font-weight:400;font-size:18px;display:flex;justify-content:space-be
 </header>
 <main id="main"><div class="msg">讀取中…</div></main>
 <nav class="tabs" id="tabs">
-  <button data-t="month" class="on"><b>📊</b>這個月</button><button data-t="trend"><b>📈</b>趨勢</button>
-  <button data-t="loans"><b>🏦</b>還款</button><button data-t="search"><b>🔍</b>搜尋</button>
+  <button data-t="home" class="on"><b>🏠</b>總覽</button><button data-t="month"><b>📋</b>明細</button>
+  <button data-t="trend"><b>📈</b>趨勢</button><button data-t="loans"><b>🏦</b>還款</button>
 </nav>
 <script>
 const API = "https://kjrfdjrgzydemttepveq.supabase.co/functions/v1/ledger-view";
@@ -73,7 +77,7 @@ const $ = (id) => document.getElementById(id);
 let key = "";
 try { const h = new URLSearchParams(location.hash.slice(1)); if (h.get("k")) { key = h.get("k"); localStorage.setItem("vk", key); } else key = localStorage.getItem("vk") || ""; } catch (e) { key = new URLSearchParams(location.hash.slice(1)).get("k") || ""; }
 
-let ym = null, data = null, tab = "month", span = 12;
+let ym = null, data = null, tab = "home", span = 12;
 async function get(params) {
   const r = await fetch(`${API}?${new URLSearchParams(params)}`, { headers: { "x-view-key": key } });
   if (r.status === 401) throw new Error("key");
@@ -91,8 +95,35 @@ function render() {
   $("mlabel").textContent = `${ym.slice(0, 4)} 年 ${+ym.slice(5)} 月`;
   $("next").style.visibility = data.isNow ? "hidden" : "visible";
   $("mbar").hidden = tab === "search";
+  $("sform").hidden = tab === "home";
   document.querySelectorAll("#tabs button").forEach((b) => b.classList.toggle("on", b.dataset.t === tab));
-  $("main").innerHTML = tab === "month" ? monthView() : tab === "trend" ? trendView() : tab === "loans" ? loansView() : searchView();
+  $("main").innerHTML = tab === "home" ? homeView() : tab === "month" ? monthView() : tab === "trend" ? trendView() : tab === "loans" ? loansView() : searchView();
+}
+// 總覽(Wayfarer 2026-11-27):像經營一間公司,首頁只回答三件事:存下多少、目標到哪、生活費守住沒
+function homeView() {
+  const o = data.overview, g = data.goal, s = data.summary;
+  const neg = o.saved < 0, mx = Math.max(o.income, o.spend, 1);
+  const why = !neg ? (o.dividend ? `其中保單配息 ${nf(o.dividend)}` : "")
+    : o.accident >= Math.abs(o.saved) * 0.5 ? `虧了,主要是意外 ${nf(o.accident)}`
+    : o.living > o.budget ? `虧了,主要是生活費超出 ${nf(o.living - o.budget)}` : "虧了";
+  const bar = (label, v, color, sign) => v ? `<div class="wf"><span>${label}</span><div class="wb"><div style="width:${Math.max(2, v / mx * 100)}%;background:${color}"></div></div><span class="${sign < 0 ? "" : "pos"}">${sign < 0 ? "−" : ""}${nf(v)}</span></div>` : "";
+  const over = o.living > o.budget, pct = Math.min(100, o.living / Math.max(1, o.budget) * 100);
+  const goal = g ? `
+  <section class="card"><h3>${esc(g.name)}<small>${g.done ? "全部達成 🎉" : `第 ${g.stage} 階段・目標 ${wan(g.target)}`}</small></h3>
+    <div style="display:flex;justify-content:space-between;align-items:baseline"><span class="big ${g.saved < 0 ? "neg" : ""}" style="font-size:34px">${nf(g.saved)}</span><span class="sub">/ ${nf(g.target)}</span></div>
+    <div class="pb"><div style="width:${Math.max(0, Math.min(100, g.saved / g.target * 100))}%;background:#2F6B4F"></div></div>
+    <div class="sub">${g.perMonth == null ? "從 12/1 開始存,過完第一個月就能估什麼時候達成" : g.eta ? `平均每月存 ${nf(g.perMonth)} → 大約 ${g.eta.slice(0, 4)} 年 ${+g.eta.slice(5)} 月達成` : g.done ? "" : `平均每月存 ${nf(g.perMonth)},要多存一點才看得到終點`}${g.dividend ? `・其中保單配息 ${nf(g.dividend)}` : ""}</div></section>` : "";
+  return `
+  <section class="card"><h3>${data.isNow ? "這個月" : `${+ym.slice(5)} 月`}存下多少<small>收入 − 支出・不含信貸</small></h3>
+    <div class="big ${neg ? "neg" : "pos"}">${neg ? "−" : ""}${nf(Math.abs(o.saved))}</div>
+    ${why ? `<div><span class="tag ${neg ? "" : "ok"}">${why}</span></div>` : ""}
+    ${bar("收入", o.income, "#2F6B4F", 1)}${bar("固定", o.fixed, "#8C5A3C", -1)}${bar("生活費", o.living, "#D4A017", -1)}${bar("意外", o.accident, "#B5523B", -1)}${bar("其他", o.other, "#7A8CA3", -1)}
+  </section>${goal}
+  <section class="card"><h3>生活費<small>這個月能花 ${nf(o.budget)}</small></h3>
+    <div class="pb"><div style="width:${pct}%;background:${over ? "#B5523B" : "#2F6B4F"}"></div></div>
+    <div style="display:flex;justify-content:space-between"><span>已花 ${nf(o.living)}</span><span class="${over ? "neg" : "pos"}">${over ? `超出 ${nf(o.living - o.budget)}` : `還剩 ${nf(o.budget - o.living)}`}</span></div>
+    ${data.isNow ? `<div class="sub">剩 ${s.daysLeft} 天・每天可以花 ${s.perDay < 0 ? 0 : nf(s.perDay)}</div>` : ""}</section>
+  <button class="more" data-t="month">看明細(分類、每天、卡費、最近幾筆)›</button>`;
 }
 function monthView() {
   const s = data.summary, over = s.living > s.budget, pct = Math.min(100, s.living / s.budget * 100);
