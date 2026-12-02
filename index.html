@@ -15,42 +15,55 @@
 <link rel="manifest" href="manifest.json">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Huninn&display=swap">
 <style>
-/* 等價交換記事簿:上面深藍(配桌面圖示),下面點金的米色 + 品牌五色;只能看 */
-:root{--navy:#1F2A44;--green:#2F6B4F;--gold:#D4A017;--clay:#B5523B;--beige:#EADFC9;--ink:#3E3328;--sub:#7A6B5A;--paper:#F6F0E3;--card:#fff;--soft:#FBF7EE;--brown:#8C5A3C}
+/* 等價交換記事簿(2026-12-02 新版,跟 LINE 卡片同一套):夜空藍標題、每種錢固定一個顏色、分類用金黃 + 圖示;只能看 */
+:root{--navy:#1F2A44;--gold-t:#F6DA7A;--ink:#1F2430;--sub:#6E7584;--line:#ECEEF2;--soft:#EEF1F7;--track:#EDEFF3;--bg:#F4F6FA;
+  --in:#2F8A57;--bad:#C0472F;--fixed:#5B6B82;--living:#D99A00;--car:#C8742F;--credit:#5A5FB0;--fund:#2A9D8F;--other:#A0A8B8}
 *{box-sizing:border-box}
-html,body{margin:0;background:var(--paper);color:var(--ink);font-family:"Huninn","PingFang TC","Noto Sans TC",sans-serif;-webkit-text-size-adjust:100%}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:"Huninn","PingFang TC","Noto Sans TC",sans-serif;-webkit-text-size-adjust:100%}
 .top{background:var(--navy);color:#fff;padding:calc(env(safe-area-inset-top,0px) + 12px) max(16px,env(safe-area-inset-right,0px)) 12px max(16px,env(safe-area-inset-left,0px));position:sticky;top:0;z-index:5;display:grid;gap:10px}
-.brand{display:flex;align-items:center;gap:10px;font-size:20px}.brand img{width:32px;height:32px;border-radius:8px}.brand small{margin-left:auto;font-size:12px;opacity:.7}
+.brand{display:flex;align-items:center;gap:10px;font-size:20px;color:var(--gold-t)}.brand img{width:32px;height:32px;border-radius:8px}.brand small{margin-left:auto;font-size:12px;opacity:.75;color:#fff}
 .ms{display:flex;justify-content:space-between;align-items:center;font-size:19px}.ms button{background:none;border:0;color:#fff;font-size:26px;padding:0 10px;opacity:.85}
 .search{display:flex;gap:8px}.search input{flex:1;background:#ffffff1f;border:0;border-radius:12px;padding:9px 12px;color:#fff;font:inherit;font-size:15px}.search input::placeholder{color:#ffffffaa}
-main{padding:14px max(14px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 86px) max(14px,env(safe-area-inset-left,0px));display:grid;gap:14px;max-width:640px;margin:0 auto}
-.card{background:var(--card);border:2px solid var(--beige);border-radius:18px;padding:14px;display:grid;gap:10px;min-width:0}
-h3{margin:0;font-weight:400;font-size:18px;display:flex;justify-content:space-between;align-items:baseline;gap:8px}h3 small{font-size:12px;color:var(--sub)}
-.big{font-size:40px;line-height:1;font-variant-numeric:tabular-nums}.sub{font-size:13px;color:var(--sub)}
-.pb{height:14px;border-radius:7px;background:var(--beige);overflow:hidden}.pb div{height:100%;border-radius:7px}
-.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.tile{background:var(--soft);border-radius:12px;padding:8px;text-align:center;font-size:12px;color:var(--sub)}.tile b{display:block;font-weight:400;font-size:18px;color:var(--ink);font-variant-numeric:tabular-nums}
-.cr{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,8fr) auto;gap:8px;align-items:center;font-size:14px;cursor:pointer}
-.cr .cb{height:12px;background:#F3EDE0;border-radius:6px;overflow:hidden}.cr .cb div{height:100%;border-radius:6px}.cr .ca{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}.cr .ca small{color:var(--sub);font-size:11px;margin-left:4px}
-.cr .cl{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+main{padding:14px max(14px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 86px) max(14px,env(safe-area-inset-left,0px));display:grid;gap:12px;max-width:640px;margin:0 auto}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px;display:grid;gap:10px;min-width:0}
+h3{margin:0;font-weight:400;font-size:15px;color:var(--sub);display:flex;justify-content:space-between;align-items:center;gap:8px}h3 small{font-size:12px}
+h3 .bar4{display:inline-block;width:4px;height:14px;border-radius:2px;margin-right:6px;vertical-align:-2px}
+.big{font-size:40px;line-height:1;font-variant-numeric:tabular-nums}.sub{font-size:13px;color:var(--sub);line-height:1.55}
+.say{font-size:19px;line-height:1.45}
+.pb{height:12px;border-radius:6px;background:var(--track);position:relative;display:flex;overflow:visible}.pb>i{display:block;height:100%}.pb>i:first-child{border-radius:6px 0 0 6px}.pb>i:last-of-type{border-radius:0 6px 6px 0}.pb>i:only-of-type{border-radius:6px}
+.mk{position:absolute;top:-6px;bottom:-6px;width:3px;background:var(--ink);border-radius:2px}
+.mkl{position:relative;height:16px;font-size:11px}.mkl span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.row2{display:flex;justify-content:space-between;font-size:14px;gap:8px}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.tile{background:var(--soft);border-radius:12px;padding:8px 10px;font-size:12px;color:var(--sub)}.tile b{display:block;font-weight:400;font-size:18px;color:var(--ink);font-variant-numeric:tabular-nums}
+.hero{background:var(--soft);border-radius:14px;padding:12px;display:flex;justify-content:space-between;align-items:center;gap:8px}.hero .big{font-size:42px}
+.wf{display:grid;grid-template-columns:44px 1fr 74px;gap:8px;align-items:center;font-size:14px}.wf span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.leg{display:flex;gap:12px;font-size:12px;flex-wrap:wrap}.leg i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:4px}
+.cr{display:grid;gap:3px;cursor:pointer}.cr .t{display:flex;justify-content:space-between;font-size:14px}.cr .t small{color:var(--sub);font-size:11px;margin-left:4px}
+.cr .cb{height:7px;background:var(--track);border-radius:4px;overflow:hidden}.cr .cb i{display:block;height:100%;border-radius:4px}
 .det{background:var(--soft);border-radius:12px;padding:6px 10px;display:none}.det.on{display:block}
-.rr{display:grid;grid-template-columns:42px minmax(0,1fr) auto;gap:8px;align-items:center;font-size:14px;padding:7px 0;border-bottom:1px dashed var(--beige)}.rr:last-child{border-bottom:0}
-.rr .rn{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rr .rn small{display:block;font-size:11px;color:var(--sub)}.rr .ra{font-variant-numeric:tabular-nums}.rr .rd{color:var(--sub);font-size:12px}
-.neg{color:var(--clay)}.pos{color:var(--green)}
+.dh{display:flex;justify-content:space-between;font-size:12px;color:var(--sub);margin-top:4px;padding-top:6px;border-top:1px solid var(--line)}.dh:first-of-type{border-top:0}
+.rr{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:10px;align-items:center;font-size:14px;padding:6px 0}
+.ic{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px}
+.rr .rn{overflow:hidden}.rr .rn div{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rr .rn small{display:block;font-size:11px;color:var(--sub)}
+.ra{text-align:right;display:grid;gap:3px;justify-items:end;font-variant-numeric:tabular-nums}
+.chip{display:inline-block;border:1.5px solid #C9D8CE;color:var(--in);border-radius:999px;padding:0 7px;font-size:11px;white-space:nowrap}
+.rd{color:var(--sub);font-size:12px}
+.neg{color:var(--bad)}.pos{color:var(--in)}.liv{color:var(--living)}
 .wk,.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}.wk{font-size:11px;color:var(--sub);text-align:center}
 .dd{aspect-ratio:1;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:12px;border:0;font-family:inherit}
-.trend{display:flex;align-items:flex-end;gap:3px;height:150px}.tc{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;height:100%;font-size:10px;color:var(--sub);min-width:0}.tb{flex:1;width:100%;display:flex;flex-direction:column;justify-content:flex-end;border-radius:4px;overflow:hidden}
-.seg{display:flex;gap:6px}.seg button{border:2px solid var(--beige);background:#fff;border-radius:999px;padding:3px 10px;font:inherit;font-size:13px;color:var(--sub)}.seg button.on{border-color:var(--green);color:var(--green)}
-.lg{display:flex;gap:12px;font-size:12px;color:var(--sub);flex-wrap:wrap}.lg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px}
+.trend{display:flex;align-items:flex-end;gap:3px;height:140px}.tc{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;height:100%;font-size:10px;color:var(--sub);min-width:0}.tb{flex:1;width:100%;display:flex;flex-direction:column;justify-content:flex-end;border-radius:4px;overflow:hidden}
+.sv{display:flex;gap:3px;height:150px}.sv .c{flex:1;display:grid;grid-template-rows:1fr 1fr auto;min-width:0;font-size:10px;color:var(--sub);text-align:center}
+.sv .up{display:flex;flex-direction:column;justify-content:flex-end;border-bottom:1px solid var(--sub)}.sv .dn{display:flex;flex-direction:column;justify-content:flex-start}
+.sv i{display:block;border-radius:3px;margin:0 2px}
+.seg{display:flex;gap:6px}.seg button{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:3px 10px;font:inherit;font-size:13px;color:var(--sub)}.seg button.on{border-color:var(--navy);color:var(--navy)}
 .loan{display:grid;grid-template-columns:1fr 1fr;gap:10px}.lr{background:var(--soft);border-radius:14px;padding:10px;text-align:center;font-size:13px;display:grid;gap:4px;justify-items:center}
-.coins{display:grid;gap:4px;margin-top:4px}.coins i{aspect-ratio:1;border-radius:50%;display:block}
-.tabs{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:2px solid var(--beige);display:grid;grid-template-columns:repeat(4,1fr);padding:8px 0 calc(env(safe-area-inset-bottom,0px) + 8px);z-index:5}
-.tabs button{background:none;border:0;font:inherit;font-size:12px;color:var(--sub);display:grid;gap:2px;justify-items:center}.tabs button b{font-size:20px;font-weight:400}.tabs button.on{color:var(--green)}
+.coins{display:flex;flex-wrap:wrap;gap:3px;margin-top:6px}.coins i{width:12px;height:12px;border-radius:50%;display:block}
+.tabs{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);padding:8px 0 calc(env(safe-area-inset-bottom,0px) + 8px);z-index:5}
+.tabs button{background:none;border:0;font:inherit;font-size:12px;color:var(--sub);display:grid;gap:2px;justify-items:center}.tabs button b{font-size:20px;font-weight:400}.tabs button.on{color:var(--navy)}
 .msg{text-align:center;color:var(--sub);padding:40px 10px;font-size:15px;line-height:1.7}
 [hidden]{display:none!important}
-.wf{display:grid;grid-template-columns:52px 1fr 76px;gap:8px;align-items:center;font-size:14px}.wf span:last-child{text-align:right;font-variant-numeric:tabular-nums}
-.wb{height:14px}.wb div{height:100%;border-radius:7px}
-.tag{display:inline-block;background:#FDECE8;color:#B5523B;border-radius:999px;padding:2px 10px;font-size:12px}.tag.ok{background:#E7F1EB;color:#2F6B4F}
-.more{background:none;border:0;font:inherit;color:#2F6B4F;font-size:14px;padding:8px}
+.tag{display:inline-block;background:#FBE7E2;color:var(--bad);border-radius:999px;padding:2px 10px;font-size:12px}.tag.ok{background:#E5F2EA;color:var(--in)}
+.more{background:none;border:0;font:inherit;color:var(--navy);font-size:14px;padding:8px}
 </style>
 </head>
 <body>
@@ -66,12 +79,16 @@ h3{margin:0;font-weight:400;font-size:18px;display:flex;justify-content:space-be
 </nav>
 <script>
 const API = "https://kjrfdjrgzydemttepveq.supabase.co/functions/v1/ledger-view";
-const COLS = ["#8C5A3C","#B5523B","#7A8CA3","#D4A017","#2F6B4F","#C8901A","#5FA582","#A08A5E"];
+// 每種錢固定一個顏色(跟 LINE 卡片一樣)
+const C = { in: "#2F8A57", bad: "#C0472F", fx: "#5B6B82", lv: "#D99A00", car: "#C8742F", credit: "#5A5FB0", fund: "#2A9D8F", tr: "#6E7584", acc: "#C0472F", other: "#A0A8B8" };
+const TINT = { in: "#E5F2EA", acc: "#FBE7E2", fx: "#E8EBF0", lv: "#FBF0D6", fund: "#E1F2F0", tr: "#EEF1F7" };
 const nf = (v) => Math.round(v).toLocaleString("en-US");
-const wan = (v) => v >= 10000 ? (v / 10000).toFixed(1).replace(/\.0$/, "") + " 萬" : nf(v);
+const wan = (v) => Math.abs(v) >= 10000 ? (v / 10000).toFixed(1).replace(/\.0$/, "") + " 萬" : nf(v);
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const md = (d) => `${+d.slice(5, 7)}/${+d.slice(8, 10)}`;
+const dow = (d) => "日一二三四五六"[new Date(d + "T00:00:00").getDay()];
 const $ = (id) => document.getElementById(id);
+const pct = (v) => Math.max(0, Math.min(100, v));
 
 // 鑰匙:連結 #k=… → 記在這支手機(加到桌面後也打得開)
 let key = "";
@@ -99,92 +116,129 @@ function render() {
   document.querySelectorAll("#tabs button").forEach((b) => b.classList.toggle("on", b.dataset.t === tab));
   $("main").innerHTML = tab === "home" ? homeView() : tab === "month" ? monthView() : tab === "trend" ? trendView() : tab === "loans" ? loansView() : searchView();
 }
-// 總覽(Wayfarer 2026-11-27):像經營一間公司,首頁只回答三件事:存下多少、目標到哪、生活費守住沒
+const h3 = (t, col, small = "") => `<h3><span><span class="bar4" style="background:${col}"></span>${t}</span>${small ? `<small>${small}</small>` : ""}</h3>`;
+const bar = (parts) => `<div class="pb">${parts.filter(([w]) => w > 0).map(([w, c]) => `<i style="width:${pct(w)}%;background:${c}"></i>`).join("")}</div>`;
+
+// 總覽:這個月存下多少、目標到哪、生活費今天還能花多少
 function homeView() {
   const o = data.overview, g = data.goal, s = data.summary;
-  const neg = o.saved < 0, mx = Math.max(o.income, o.spend, 1);
-  const why = !neg ? (o.dividend ? `其中保單配息 ${nf(o.dividend)}` : "")
-    : o.accident >= Math.abs(o.saved) * 0.5 ? `虧了,主要是意外 ${nf(o.accident)}`
-    : o.living > o.budget ? `虧了,主要是生活費超出 ${nf(o.living - o.budget)}` : "虧了";
-  const bar = (label, v, color, sign) => v ? `<div class="wf"><span>${label}</span><div class="wb"><div style="width:${Math.max(2, v / mx * 100)}%;background:${color}"></div></div><span class="${sign < 0 ? "" : "pos"}">${sign < 0 ? "−" : ""}${nf(v)}</span></div>` : "";
-  const over = o.living > o.budget, pct = Math.min(100, o.living / Math.max(1, o.budget) * 100);
+  const neg = o.saved < 0, scale = Math.max(o.income, o.spend, 1);
+  const why = neg ? (o.accident >= Math.abs(o.saved) * 0.5 ? `主要是意外 ${nf(o.accident)}` : o.living > o.budget ? `主要是生活費超出 ${nf(o.living - o.budget)}` : "") : (o.dividend ? `其中保單配息 ${nf(o.dividend)}` : "");
   const goal = g ? `
-  <section class="card"><h3>${esc(g.name)}<small>${g.done ? "全部達成 🎉" : `第 ${g.stage} 階段・目標 ${wan(g.target)}`}</small></h3>
-    <div style="display:flex;justify-content:space-between;align-items:baseline"><span class="big ${g.saved < 0 ? "neg" : ""}" style="font-size:34px">${nf(g.saved)}</span><span class="sub">/ ${nf(g.target)}</span></div>
-    <div class="pb"><div style="width:${Math.max(0, Math.min(100, g.saved / g.target * 100))}%;background:#2F6B4F"></div></div>
-    <div class="sub">${g.perMonth == null ? "從 12/1 開始存,過完第一個月就能估什麼時候達成" : g.eta ? `平均每月存 ${nf(g.perMonth)} → 大約 ${g.eta.slice(0, 4)} 年 ${+g.eta.slice(5)} 月達成` : g.done ? "" : `平均每月存 ${nf(g.perMonth)},要多存一點才看得到終點`}${g.dividend ? `・其中保單配息 ${nf(g.dividend)}` : ""}</div></section>` : "";
+  <section class="card">${h3(esc(g.name), C.in, g.done ? "全部達成 🎉" : `第 ${g.stage} 階段・目標 ${wan(g.target)}`)}
+    <div style="display:flex;justify-content:space-between;align-items:baseline"><span class="big ${g.saved < 0 ? "neg" : "pos"}" style="font-size:34px">${nf(g.saved)}</span><span class="sub">/ ${nf(g.target)}</span></div>
+    ${bar([[g.saved / g.target * 100, C.in]])}
+    <div class="sub">${g.perMonth == null ? "從 12/1 開始存,過完第一個月就能估什麼時候達成" : g.eta ? `平均每月存 ${nf(g.perMonth)},照這樣大約 ${g.eta.slice(0, 4)} 年 ${+g.eta.slice(5)} 月達成` : g.done ? "" : `平均每月存 ${nf(g.perMonth)},要多存一點才看得到終點`}${g.dividend ? `・其中保單配息 ${nf(g.dividend)}` : ""}</div></section>` : "";
   return `
-  <section class="card"><h3>${data.isNow ? "這個月" : `${+ym.slice(5)} 月`}存下多少<small>收入 − 支出・不含信貸</small></h3>
-    <div class="big ${neg ? "neg" : "pos"}">${neg ? "−" : ""}${nf(Math.abs(o.saved))}</div>
+  <section class="card">${h3(data.isNow ? "這個月" : `${+ym.slice(5)} 月`, neg ? C.bad : C.in, "收入 − 支出・不含信貸")}
+    <div class="say">${o.income ? (neg ? `花的比賺的<span class="neg">多 ${nf(-o.saved)}</span>` : `存下 <span class="pos">${nf(o.saved)}</span>`) : "這個月還沒記收入"}</div>
     ${why ? `<div><span class="tag ${neg ? "" : "ok"}">${why}</span></div>` : ""}
-    ${bar("收入", o.income, "#2F6B4F", 1)}${bar("固定", o.fixed, "#8C5A3C", -1)}${bar("生活費", o.living, "#D4A017", -1)}${bar("意外", o.accident, "#B5523B", -1)}${bar("其他", o.other, "#7A8CA3", -1)}
+    <div class="wf"><span class="pos">收入</span>${bar([[o.income / scale * 100, C.in]])}<span class="pos">${nf(o.income)}</span></div>
+    <div class="wf"><span>支出</span>${bar([[o.fixed / scale * 100, C.fx], [o.living / scale * 100, C.lv], [o.accident / scale * 100, C.bad], [o.other / scale * 100, C.other]])}<span>${nf(o.spend)}</span></div>
+    <div class="leg"><span style="color:${C.fx}"><i style="background:${C.fx}"></i>固定 ${nf(o.fixed)}</span><span style="color:${C.lv}"><i style="background:${C.lv}"></i>生活費 ${nf(o.living)}</span>${o.accident ? `<span style="color:${C.bad}"><i style="background:${C.bad}"></i>意外 ${nf(o.accident)}</span>` : ""}${o.other ? `<span style="color:${C.other}"><i style="background:${C.other}"></i>其他 ${nf(o.other)}</span>` : ""}</div>
   </section>${goal}
-  <section class="card"><h3>生活費<small>這個月能花 ${nf(o.budget)}</small></h3>
-    <div class="pb"><div style="width:${pct}%;background:${over ? "#B5523B" : "#2F6B4F"}"></div></div>
-    <div style="display:flex;justify-content:space-between"><span>已花 ${nf(o.living)}</span><span class="${over ? "neg" : "pos"}">${over ? `超出 ${nf(o.living - o.budget)}` : `還剩 ${nf(o.budget - o.living)}`}</span></div>
-    ${data.isNow ? `<div class="sub">剩 ${s.daysLeft} 天・每天可以花 ${s.perDay < 0 ? 0 : nf(s.perDay)}</div>` : ""}</section>
+  ${livingCard(s)}
   <button class="more" data-t="month">看明細(分類、每天、卡費、最近幾筆)›</button>`;
 }
+// ⭐1 生活費:今天還能花多少 + 「今天應該在這」的記號 + 月底預估
+function livingCard(s) {
+  const over = s.living > s.budget;
+  if (!data.isNow) return `<section class="card">${h3("生活費", C.lv, `能花 ${nf(s.budget)}`)}
+    ${bar([[s.living / s.budget * 100, over ? C.bad : C.lv]])}
+    <div class="row2"><span class="liv">已花 ${nf(s.living)}</span><span class="${over ? "neg" : "pos"}">${over ? `超出 ${nf(s.living - s.budget)}` : `守住了,剩 ${nf(s.budget - s.living)}`}</span></div></section>`;
+  const dTot = Object.keys(data.days).length, dNow = +data.today.slice(8);
+  const spentToday = data.days[data.today] || 0, before = s.living - spentToday;
+  const allow = (s.budget - before) / (dTot - dNow + 1), todayLeft = allow - spentToday;
+  const pace = s.budget * dNow / dTot, ahead = s.living - pace, fc = Math.round(s.living / dNow * dTot);
+  const mp = pct(pace / s.budget * 100);
+  return `<section class="card">${h3("生活費", C.lv, `這個月能花 ${nf(s.budget)}`)}
+    <div class="hero"><div><div>今天還能花</div><div class="sub">今天已花 ${nf(spentToday)}・每天額度 ${nf(Math.max(0, allow))}</div></div><span class="big ${todayLeft < 0 ? "neg" : "liv"}">${todayLeft < 0 ? "−" + nf(-todayLeft) : nf(todayLeft)}</span></div>
+    <div class="mkl"><span style="left:${mp}%">今天應該花到 ${nf(pace)}</span></div>
+    <div class="pb"><i style="width:${pct(s.living / s.budget * 100)}%;background:${over ? C.bad : C.lv};border-radius:6px"></i><span class="mk" style="left:${mp}%"></span></div>
+    <div class="row2"><span class="liv">已花 ${nf(s.living)}</span><span class="${ahead > 0 ? "neg" : "pos"}">${ahead > 0 ? `比進度多 ${nf(ahead)}` : `比進度少 ${nf(-ahead)} ✓`}</span></div>
+    <div class="sub">照現在這樣花,月底大概 ${nf(fc)}${fc > s.budget ? `(<span class="neg">會超出 ${nf(fc - s.budget)}</span>)` : "(在預算內 ✓)"}</div></section>`;
+}
 function monthView() {
-  const s = data.summary, over = s.living > s.budget, pct = Math.min(100, s.living / s.budget * 100);
+  const s = data.summary, over = s.living > s.budget;
   const max = data.cats[0]?.a || 1;
-  const cats = data.cats.map((c, i) => `<div class="cr" data-c="${i}"><span class="cl">${c.e} ${esc(c.c)}</span><div class="cb"><div style="width:${Math.max(3, c.a / max * 100)}%;background:${COLS[i % COLS.length]}"></div></div><span class="ca">${nf(c.a)}<small>${c.n} 筆 ›</small></span></div>
-    <div class="det" id="det${i}">${c.list.map((r) => `<div class="rr"><span class="rd">${md(r.d)}</span><span class="rn">${esc(r.n)}${r.p ? `<small>🤝 另有別人的 ${nf(r.p)}(不算)</small>` : ""}</span><span class="ra">${nf(r.a)}</span></div>`).join("")}</div>`).join("");
+  const cats = data.cats.map((c, i) => `<div class="cr" data-c="${i}"><div class="t"><span>${c.e} ${esc(c.c)}</span><span>${nf(c.a)}<small>${c.n} 筆 ›</small></span></div>
+      <div class="cb"><i style="width:${Math.max(3, c.a / max * 100)}%;background:${c.fx ? C.fx : C.lv}"></i></div></div>
+    <div class="det" id="det${i}">${c.list.map((r) => `<div class="rr" style="grid-template-columns:40px minmax(0,1fr) auto"><span class="rd">${md(r.d)}</span><span class="rn"><div>${esc(r.n)}</div>${r.p ? `<small>🤝 另有別人的 ${nf(r.p)}(不算)</small>` : ""}</span><span class="ra">${nf(r.a)}${r.cd ? `<span class="chip">💳 ${esc(r.cd)}</span>` : ""}</span></div>`).join("")}</div>`).join("");
   const first = new Date(ym + "-01T00:00:00").getDay();
   const vals = Object.values(data.days); const dmax = Math.max(1, ...vals);
-  const lvl = (v) => !v ? "#F3EDE0" : v < dmax * .1 ? "#F6DA7A" : v < dmax * .3 ? "#D4A017" : v < dmax * .6 ? "#B5523B" : "#7A2E20";
+  const lvl = (v) => !v ? "#EDEFF3" : v < dmax * .15 ? "#FBEBC2" : v < dmax * .35 ? "#F2C75A" : v < dmax * .65 ? "#D99A00" : "#A66F00";
   const cal = "<div></div>".repeat(first) + Object.entries(data.days).map(([d, v]) => {
     const fut = data.isNow && d > data.today;
-    return `<button class="dd" data-d="${d}" style="background:${fut ? "#fff" : lvl(v)};${fut ? "border:1px dashed #EADFC9;" : ""}color:${v >= dmax * .3 && !fut ? "#fff" : "#3E3328"}">${+d.slice(8)}</button>`;
+    return `<button class="dd" data-d="${d}" style="background:${fut ? "#fff" : lvl(v)};${fut ? "border:1px dashed #D7DBE0;" : ""}color:${v >= dmax * .35 && !fut ? "#fff" : "#1F2430"}">${+d.slice(8)}</button>`;
   }).join("");
-  const funds = data.funds.map((f) => `<div class="tile">${f.emoji} ${esc(f.name)}<b>${nf(f.balance)}</b></div>`).join("");
+  const funds = data.funds.map((f) => `<div class="tile">${f.emoji} ${esc(f.name)}<b style="color:${C.fund}">${nf(f.balance)}</b></div>`).join("");
   const cardSum = data.cards.reduce((a, b) => a + b.cards.reduce((x, c) => x + c.amount, 0), 0);
   return `
-  <section class="card"><h3>這個月<small>${data.isNow ? `到 ${md(data.today)}` : "整個月"}</small></h3>
-    <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:8px"><div><div class="sub">生活費</div><div class="big ${over ? "neg" : "pos"}">${nf(s.living)}</div></div>
+  <section class="card">${h3("這個月生活費", C.lv, data.isNow ? `到 ${md(data.today)}` : "整個月")}
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:8px"><div class="big ${over ? "neg" : "liv"}">${nf(s.living)}</div>
     <div class="sub" style="text-align:right">預算 ${nf(s.budget)}<br>${over ? `<span class="neg">超出 ${nf(s.living - s.budget)}</span>` : `<span class="pos">還剩 ${nf(s.budget - s.living)}</span>`}</div></div>
-    <div class="pb"><div style="width:${pct}%;background:${over ? "#B5523B" : "#2F6B4F"}"></div></div>
-    <div class="tiles"><div class="tile">全部支出<b>${nf(s.total)}</b></div><div class="tile">固定<b>${nf(s.fixed)}</b></div>
-    ${data.isNow ? `<div class="tile">剩 ${s.daysLeft} 天,每天<b class="${s.perDay < 0 ? "neg" : ""}">${s.perDay < 0 ? "0" : nf(s.perDay)}</b></div>` : `<div class="tile">收入<b>${nf(s.income)}</b></div>`}</div>
-    ${s.accident ? `<div class="sub">⛈️ 意外 ${nf(s.accident)}(不算生活費)</div>` : ""}</section>
-  <section class="card"><h3>錢花在哪<small>點一下看明細</small></h3>${cats || '<div class="sub">這個月還沒有支出</div>'}</section>
-  <section class="card"><h3>每天花費<small>生活費・顏色越深花越多</small></h3><div class="wk"><span>日</span><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span></div><div class="cal">${cal}</div><div class="sub" id="dayinfo">點一天看那天花多少</div></section>
-  ${funds || cardSum ? `<section class="card"><h3>筒子和卡費</h3><div class="tiles" style="grid-template-columns:1fr 1fr">${funds}${cardSum ? `<div class="tile" id="cardtile">💳 這一期卡費<b>${wan(cardSum)} ›</b></div>` : ""}</div>
-    <div class="det" id="carddet">${data.cards.map((b) => `<div class="sub" style="margin-top:6px">【${b.bank}】${md(b.from)} 起</div>${b.cards.map((c) => `<div class="rr"><span class="rd"></span><span class="rn">${esc(c.card)}<small>${c.n} 筆${c.foreign ? `・外幣 ${c.foreign} 筆另計` : ""}</small></span><span class="ra">${nf(c.amount)}</span></div>`).join("")}`).join("")}</div></section>` : ""}
-  <section class="card"><h3>最近幾筆</h3>${data.recent.map(row).join("") || '<div class="sub">還沒有紀錄</div>'}</section>`;
+    ${bar([[s.living / s.budget * 100, over ? C.bad : C.lv]])}
+    <div class="tiles"><div class="tile">全部支出<b>${nf(s.total)}</b></div><div class="tile">固定<b style="color:${C.fx}">${nf(s.fixed)}</b></div>
+    ${data.isNow ? `<div class="tile">剩 ${s.daysLeft} 天,每天<b class="${s.perDay < 0 ? "neg" : "liv"}">${s.perDay < 0 ? "0" : nf(s.perDay)}</b></div>` : `<div class="tile">收入<b class="pos">${nf(s.income)}</b></div>`}</div>
+    ${s.accident ? `<div class="sub neg">⛈️ 意外 ${nf(s.accident)}(不算生活費)</div>` : ""}</section>
+  <section class="card">${h3("錢花在哪", C.lv, "點一下看每一筆")}${cats || '<div class="sub">這個月還沒有支出</div>'}</section>
+  <section class="card">${h3("每天花多少", C.lv, "生活費・顏色越深花越多")}<div class="wk"><span>日</span><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span></div><div class="cal">${cal}</div><div class="sub" id="dayinfo">點一天看那天花多少</div></section>
+  ${funds || cardSum ? `<section class="card">${h3("汽車筒和卡費", C.fund)}<div class="tiles" style="grid-template-columns:1fr 1fr">${funds}${cardSum ? `<div class="tile" id="cardtile">💳 這一期卡費<b>${wan(cardSum)} ›</b></div>` : ""}</div>
+    <div class="det" id="carddet">${data.cards.map((b) => `<div class="sub" style="margin-top:6px">【${b.bank}】${md(b.from)} 起</div>${b.cards.map((c) => `<div class="rr" style="grid-template-columns:minmax(0,1fr) auto"><span class="rn"><div>${esc(c.card)}</div><small>${c.n} 筆${c.foreign ? `・外幣 ${c.foreign} 筆另計` : ""}</small></span><span class="ra">${nf(c.amount)}</span></div>`).join("")}`).join("")}</div></section>` : ""}
+  <section class="card">${h3("最近幾筆", C.lv)}${recentList(data.recent) || '<div class="sub">還沒有紀錄</div>'}</section>`;
+}
+// 最近幾筆:同一天一組(日期 + 星期 + 那天小計),每筆有圖示圓圈、哪張卡
+function recentList(list) {
+  let out = "", cur = "";
+  for (const r of list) {
+    if (r.d !== cur) {
+      cur = r.d;
+      const tot = list.filter((x) => x.d === cur && x.k === "expense").reduce((a, x) => a + x.a - (x.p || 0), 0);
+      out += `<div class="dh"><span>${md(cur)} 週${dow(cur)}</span><span>${tot ? "花 " + nf(tot) : ""}</span></div>`;
+    }
+    out += row(r);
+  }
+  return out;
 }
 function row(r) {
-  const sign = r.k === "income" ? "+" : r.k === "transfer" ? "" : "-";
-  return `<div class="rr"><span class="rd">${md(r.d)}</span><span class="rn">${esc(r.n)}<small>${r.e} ${esc(r.c)}${r.p ? `・🤝 別人的 ${nf(r.p)}` : ""}</small></span><span class="ra ${r.k === "income" ? "pos" : r.k === "expense" ? "neg" : ""}">${sign}${nf(r.a)}</span></div>`;
+  const ty = r.ty || (r.k === "income" ? "in" : r.k === "transfer" ? "tr" : "lv");
+  const sign = r.k === "income" ? "+" : r.k === "transfer" ? "⇄ " : "";
+  return `<div class="rr"><span class="ic" style="background:${TINT[ty] || "#EEF1F7"}">${r.e}</span><span class="rn"><div>${esc(r.n)}</div><small><span style="color:${C[ty] || C.tr}">${esc(r.c)}</span>${r.p ? `・🤝 別人的 ${nf(r.p)}` : ""}${ty === "acc" ? "・⛈️ 意外" : ""}${r.w ? `・<span class="pos">🎉 發票中獎 ${nf(r.w)}</span>` : ""}</small></span>
+    <span class="ra"><span class="${r.k === "income" ? "pos" : ""}">${sign}${nf(r.a)}</span>${r.cd ? `<span class="chip">💳 ${esc(r.cd)}</span>` : ""}</span></div>`;
 }
 function trendView() {
-  const t = data.trend.slice(-span), mx = Math.max(1, ...t.map((x) => x.living + x.fixed));
-  const bars = t.map((x, i) => `<div class="tc"><div class="tb"><div style="height:${x.fixed / mx * 100}%;background:#8C5A3C"></div><div style="height:${x.living / mx * 100}%;background:${i === t.length - 1 ? "#D4A017" : "#2F6B4F"}"></div></div><span>${+x.m.slice(5)}</span></div>`).join("");
+  const t = data.trend.slice(-span);
+  // 每個月存下多少:往上綠 = 存到、往下紅 = 虧
+  const smax = Math.max(1, ...t.map((x) => Math.abs(x.saved || 0)));
+  const sv = t.map((x) => { const v = x.saved || 0, h = Math.abs(v) / smax * 100;
+    return `<div class="c"><div class="up">${v > 0 ? `<i style="height:${h}%;background:${C.in}"></i>` : ""}</div><div class="dn">${v < 0 ? `<i style="height:${h}%;background:${C.bad}"></i>` : ""}</div><span>${+x.m.slice(5)}</span></div>`; }).join("");
+  const mx = Math.max(1, ...t.map((x) => x.living + x.fixed));
+  const bars = t.map((x) => `<div class="tc"><div class="tb"><div style="height:${x.fixed / mx * 100}%;background:${C.fx}"></div><div style="height:${x.living / mx * 100}%;background:${C.lv}"></div></div><span>${+x.m.slice(5)}</span></div>`).join("");
   const avg = t.reduce((a, x) => a + x.living, 0) / t.length;
-  return `<section class="card"><h3>每月花費<div class="seg"><button data-span="12" class="${span === 12 ? "on" : ""}">12 個月</button><button data-span="24" class="${span === 24 ? "on" : ""}">24 個月</button></div></h3>
-    <div class="trend">${bars}</div><div class="lg"><span><i style="background:#2F6B4F"></i>生活費</span><span><i style="background:#8C5A3C"></i>固定</span><span><i style="background:#D4A017"></i>${+ym.slice(5)} 月</span></div>
+  return `<section class="card">${h3("每個月存下多少", C.in, "收入 − 支出")}<div class="seg"><button data-span="12" class="${span === 12 ? "on" : ""}">12 個月</button><button data-span="24" class="${span === 24 ? "on" : ""}">24 個月</button></div>
+    <div class="sv">${sv}</div><div class="leg"><span style="color:${C.in}"><i style="background:${C.in}"></i>存到</span><span style="color:${C.bad}"><i style="background:${C.bad}"></i>虧</span><span>每個月的金額在最下面</span></div></section>
+  <section class="card">${h3("每個月花多少", C.lv)}<div class="trend">${bars}</div><div class="leg"><span style="color:${C.lv}"><i style="background:${C.lv}"></i>生活費</span><span style="color:${C.fx}"><i style="background:${C.fx}"></i>固定</span></div>
     <div class="sub">生活費平均每月 ${nf(avg)}</div></section>
-  <section class="card"><h3>每個月的數字</h3>${t.slice().reverse().map((x) => `<div class="rr"><span class="rd">${x.m.slice(2).replace("-", "/")}</span><span class="rn">生活費 ${nf(x.living)}<small>固定 ${nf(x.fixed)}</small></span><span class="ra">${nf(x.living + x.fixed)}</span></div>`).join("")}</section>`;
+  <section class="card">${h3("每個月的數字", C.lv)}${t.slice().reverse().map((x) => `<div class="rr" style="grid-template-columns:44px minmax(0,1fr) auto"><span class="rd">${x.m.slice(2).replace("-", "/")}</span><span class="rn"><div><span class="liv">生活費 ${nf(x.living)}</span></div><small style="color:${C.fx}">固定 ${nf(x.fixed)}</small></span><span class="ra"><span class="${(x.saved || 0) < 0 ? "neg" : "pos"}">${(x.saved || 0) < 0 ? "−" + nf(-x.saved) : "+" + nf(x.saved || 0)}</span></span></div>`).join("")}</section>`;
 }
 function loansView() {
   if (!data.loans.length) return `<div class="msg">還沒有貸款資料</div>`;
+  const col = (l) => l.kind === "car" ? C.car : C.credit;
   const ring = (l) => { const r = 44, c = 2 * Math.PI * r, p = l.paid / l.total;
-    return `<svg width="120" height="120" viewBox="0 0 120 120"><circle cx="60" cy="60" r="${r}" fill="none" stroke="#EADFC9" stroke-width="14"/><circle cx="60" cy="60" r="${r}" fill="none" stroke="#D4A017" stroke-width="14" stroke-linecap="round" stroke-dasharray="${(p * c).toFixed(1)} ${c.toFixed(1)}" transform="rotate(-90 60 60)"/><text x="60" y="66" text-anchor="middle" font-size="24" fill="#2F6B4F" font-family="Huninn,sans-serif">${Math.round(p * 100)}%</text></svg>`; };
-  const coins = (l) => { const car = l.kind === "car", cols = car ? 12 : 16;
-    return `<div style="background:radial-gradient(circle at 25% 15%,${car ? "#C8684F,#8F3E2C" : "#3E8A63,#1F4D38"});border-radius:16px;padding:12px;color:#F6DA7A">
-      <div style="display:flex;justify-content:space-between;font-size:16px"><span>${car ? "🚗" : "💼"} ${esc(l.name)}金幣簿</span><span>${l.paid} / ${l.total}</span></div>
-      <div class="coins" style="grid-template-columns:repeat(${cols},1fr)">${Array.from({ length: l.total }, (_, i) => `<i style="background:${i < l.paid ? "#D4A017;box-shadow:inset 0 0 0 2px #F6DA7A" : i === l.paid ? (car ? "#7E3526" : "#1A4230") + ";box-shadow:0 0 0 2px #F6DA7A" : car ? "#7E3526" : "#1A4230"}"></i>`).join("")}</div>
-      <div style="font-size:12px;margin-top:8px;opacity:.9">${l.next ? `下一枚 ${md(l.next)}・集滿 ${l.end} 畢業` : "全部集滿,畢業了!"}</div></div>`; };
-  return `<section class="card"><h3>還款進度</h3><div class="loan">${data.loans.map((l) => `<div class="lr">${l.kind === "car" ? "🚗" : "💼"} ${esc(l.name)}${ring(l)}<span>${l.paid} / ${l.total} 期</span><span class="sub">還剩 ${l.left} 期・${wan(l.leftMoney)}</span><span class="sub">🏁 ${l.end}</span></div>`).join("")}</div></section>
+    return `<svg width="120" height="120" viewBox="0 0 120 120"><circle cx="60" cy="60" r="${r}" fill="none" stroke="#E3E7EE" stroke-width="13"/><circle cx="60" cy="60" r="${r}" fill="none" stroke="${col(l)}" stroke-width="13" stroke-linecap="round" stroke-dasharray="${(p * c).toFixed(1)} ${c.toFixed(1)}" transform="rotate(-90 60 60)"/><text x="60" y="67" text-anchor="middle" font-size="24" fill="${col(l)}" font-family="Huninn,sans-serif">${Math.round(p * 100)}%</text></svg>`; };
+  const coins = (l) => `<section class="card">${h3(`${l.kind === "car" ? "🚗" : "💼"} ${esc(l.name)}`, col(l), `第 ${l.paid} 期 / 共 ${l.total} 期`)}
+    <div class="coins">${Array.from({ length: l.total }, (_, i) => `<i style="background:${i < l.paid ? col(l) : "#E3E7EE"};${i === l.paid ? `box-shadow:0 0 0 2px ${col(l)} inset;background:#fff` : ""}"></i>`).join("")}</div>
+    <div class="sub">${l.next ? `實心 = 繳了・下一期 ${md(l.next)}・${l.end} 畢業` : "全部繳完,畢業了!🎉"}</div></section>`;
+  return `<section class="card">${h3("還款進度", C.fx)}<div class="loan">${data.loans.map((l) => `<div class="lr"><span style="color:${col(l)}">${l.kind === "car" ? "🚗" : "💼"} ${esc(l.name)}</span>${ring(l)}<span>第 ${l.paid} 期 / 共 ${l.total} 期</span><span class="sub">還剩 ${l.left} 期・${wan(l.leftMoney)}</span><span class="sub">🏁 ${l.end}</span></div>`).join("")}</div></section>
     ${data.loans.map(coins).join("")}
-    <section class="card"><h3>每月要繳<small>合計</small></h3><div class="big" style="font-size:30px">${nf(data.loans.filter((l) => l.left > 0).reduce((a, l) => a + l.monthly, 0))}</div></section>`;
+    <section class="card">${h3("每個月要繳", C.fx, "合計")}<div class="big" style="font-size:30px">${nf(data.loans.filter((l) => l.left > 0).reduce((a, l) => a + l.monthly, 0))}</div></section>`;
 }
 let sq = "", sres = null;
 function searchView() {
   if (!sq) return `<div class="msg">在上面輸入店名或品項<br>例如「全聯」「加油」「Costco」</div>`;
   if (!sres) return `<div class="msg">找「${esc(sq)}」中…</div>`;
   if (!sres.list.length) return `<div class="msg">找不到「${esc(sq)}」</div>`;
-  return `<section class="card"><h3>「${esc(sq)}」<small>${sres.list.length} 筆・支出合計 ${nf(sres.total)}</small></h3>${sres.list.map(row).join("")}</section>`;
+  return `<section class="card">${h3(`「${esc(sq)}」`, C.lv, `${sres.list.length} 筆・支出合計 ${nf(sres.total)}`)}${recentList(sres.list)}</section>`;
 }
 async function search(q) {
   sq = q.trim(); sres = null; tab = "search"; render();
@@ -202,7 +256,7 @@ document.addEventListener("click", (ev) => {
   if (t.dataset.span) { span = +t.dataset.span; render(); return; }
   if (t.dataset.c) { $("det" + t.dataset.c).classList.toggle("on"); return; }
   if (t.id === "cardtile") { $("carddet").classList.toggle("on"); return; }
-  if (t.dataset.d) { $("dayinfo").textContent = `${md(t.dataset.d)} 生活費 ${nf(data.days[t.dataset.d])}`; }
+  if (t.dataset.d) { $("dayinfo").textContent = `${md(t.dataset.d)} 週${dow(t.dataset.d)} 生活費 ${nf(data.days[t.dataset.d])}`; }
 });
 $("sform").addEventListener("submit", (e) => { e.preventDefault(); $("q").blur(); search($("q").value); });
 if (!key) fail(new Error("key")); else load();
