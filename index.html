@@ -73,6 +73,18 @@ h3 .bar4{display:inline-block;width:4px;height:14px;border-radius:2px;margin-rig
 .lc .cb{height:7px;background:var(--track);border-radius:4px;overflow:hidden}.lc .cb i{display:block;height:100%;border-radius:4px;background:var(--living)}
 .ln{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:15px;padding:6px 0}.ln>span:first-child{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .df{font-size:12px;border-radius:999px;padding:2px 8px;white-space:nowrap}.df.more{background:#FBEAE6;color:var(--bad)}.df.less{background:#E8F5EC;color:var(--in)}.df.same{background:var(--soft);color:var(--sub)}
+.du .hero{display:flex;align-items:center;gap:14px;background:none;padding:0;justify-content:flex-start}.du .lg2{display:flex;gap:12px;font-size:11px;color:var(--sub);flex-wrap:wrap}.du .lg2 i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+.dsec{display:flex;justify-content:space-between;align-items:baseline;font-size:14px;margin:6px 4px -4px}.dsec span:last-child{font-size:12px;color:var(--sub)}
+.tk{display:flex;border-radius:16px;overflow:hidden}
+.tk .stub{width:58px;flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:9px 0;border-right:2px dashed rgba(0,0,0,.08)}
+.tk .stub .m{font-size:10px;opacity:.7}.tk .stub .dd{font-size:23px;line-height:1.05}
+.tk .bd{flex:1;padding:9px 12px;display:flex;justify-content:space-between;align-items:center;gap:8px;min-width:0}
+.tk .bd>div:first-child{min-width:0}.tk .bd .n{font-size:15px}.tk .bd small{display:block;font-size:11px;opacity:.75;margin-top:1px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tk .r{text-align:right;display:grid;gap:3px;justify-items:end;flex:none}.tk .a{font-size:19px;font-variant-numeric:tabular-nums}
+.tk .st{font-size:11px;border-radius:999px;padding:1px 8px;white-space:nowrap}
+.tk.done{background:#F1F3F6;color:#9AA0AC}.tk.done .st{background:#E3F1E8;color:#2F8A57}
+.tk.todo{background:#FFF7E3;color:#5C4300}.tk.todo .st{background:#FBE7B0;color:#8A6200}
+.tk.csub{background:#EEF0FA;color:#2E3270}.tk.csub .st{background:#DDE0F6;color:#5A5FB0}
 .more{background:none;border:0;font:inherit;color:var(--navy);font-size:14px;padding:8px}
 </style>
 </head>
@@ -130,6 +142,29 @@ const h3 = (t, col, small = "") => `<h3><span><span class="bar4" style="backgrou
 const bar = (parts) => `<div class="pb">${parts.filter(([w]) => w > 0).map(([w, c]) => `<i style="width:${pct(w)}%;background:${c}"></i>`).join("")}</div>`;
 
 // 這個月(2026-12-10 新版):第一眼 花多少 → 錢去哪了(固定/生活費/意外)→ 生活費花在哪(前 5 類 + 最大一筆)→ 意外
+// 這個月還要付(2026-12-11):上面圓環(付了幾成)+ 下面票根分固定支出、卡費,照日期排,顏色分狀態
+function duesView(d) {
+  if (!d || (!d.fixed.length && !d.cards.length)) return "";
+  const pctPaid = d.total ? d.paid / d.total : 1, c = 2 * Math.PI * 46;
+  const ring = `<svg width="104" height="104" viewBox="0 0 112 112" style="flex:none"><circle cx="56" cy="56" r="46" fill="none" stroke="#FBE7B0" stroke-width="12"/><circle cx="56" cy="56" r="46" fill="none" stroke="${C.in}" stroke-width="12" stroke-linecap="round" stroke-dasharray="${(pctPaid * c).toFixed(1)} ${c.toFixed(1)}" transform="rotate(-90 56 56)"/><text x="56" y="56" text-anchor="middle" font-size="22" fill="#1F2430" font-family="Huninn,sans-serif">${Math.round(pctPaid * 100)}%</text><text x="56" y="74" text-anchor="middle" font-size="11" fill="#6E7584">付了</text></svg>`;
+  const pill = { done: "✓ 付了", carddone: "✓ 刷了", card: "💳 刷卡" };
+  const tk = (x, isCard) => {
+    const cls = x.st === "card" || x.st === "carddone" ? "csub" : x.st;
+    const st = isCard ? (x.st === "done" ? "✓ 扣了" : "還沒扣") : pill[x.st] || (x.d ? "還沒付" : "扣款日還不知道");
+    return `<div class="tk ${cls}"><div class="stub">${x.d ? `<span class="m">${+x.d.slice(5, 7)} 月</span><span class="dd">${+x.d.slice(8)}</span>` : `<span class="m">日期</span><span class="dd">?</span>`}</div>
+      <div class="bd"><div><div class="n">${esc(x.n)}</div>${x.sub ? `<small>${esc(x.sub)}</small>` : ""}</div><div class="r"><span class="st">${st}</span><span class="a">${x.est ? "約 " : ""}${nf(x.a)}</span></div></div></div>`;
+  };
+  const part = (list, isCard) => {
+    const c2 = isCard ? list : list.filter((x) => x.st === "done" || x.st === "todo");
+    const left = c2.filter((x) => x.st === "todo").reduce((a, x) => a + x.a, 0), paid = c2.filter((x) => x.st === "done").reduce((a, x) => a + x.a, 0);
+    return `<div class="dsec"><span>${isCard ? "💳 卡費・自動扣款" : "🏠 固定支出"}</span><span>${data.isNow ? `還要 ${nf(left)}・` : ""}已付 ${nf(paid)}</span></div>${list.map((x) => tk(x, isCard)).join("")}`;
+  };
+  return `<section class="card du"><div class="hero">${ring}<div><div class="lab">${data.isNow ? "這個月還要付" : `${+ym.slice(5)} 月付出去的`}</div>
+      <div class="big" style="font-size:38px">${nf(data.isNow ? d.left : d.paid)}</div><div class="sub">已付 <span class="pos">${nf(d.paid)}</span>・全部 ${nf(d.total)}</div></div></div>
+    <div class="lg2"><span><i style="background:#E3F1E8;border:1px solid ${C.in}"></i>付了</span><span><i style="background:#FBE7B0"></i>還沒</span><span><i style="background:#DDE0F6"></i>刷卡(跟卡費一起出去)</span></div>
+    ${d.fixed.length ? part(d.fixed, false) : ""}${d.cards.length ? part(d.cards, true) : ""}
+    <div class="sub">卡費是把已經花的錢繳出去,不會再算一次花費${d.offbook.map((o) => `・${esc(o.n)} ${nf(o.a)} 帳外,不算在這裡`).join("")}${d.cards.some((x) => x.est) ? "・「約」是點金用刷卡通知先算的,以帳單為準" : ""}</div></section>`;
+}
 function homeView() {
   const o = data.overview, h = data.home, p = h.proj, neg = o.saved < 0;
   let say = "";
@@ -162,7 +197,7 @@ function homeView() {
   const acc = `<section class="card"><div class="lab">意外<small>(不算生活費)</small></div>${h.acc.length
     ? h.acc.map((r) => `<div class="ln"><span>${r.e} ${md(r.d)} ${esc(r.n)}</span><span class="neg">${nf(r.a)}</span></div>`).join("")
     : `<div class="ln">☀️ 這個月${data.isNow ? "目前" : ""}沒有意外</div>`}</section>`;
-  return top + piles + liv + acc;
+  return top + piles + duesView(h.dues) + liv + acc;
 }
 // 跟平常比(補充):生活費每一類跟前 6 個月平均比,只標差很多的;下面每個月存下多少
 function usualView() {
