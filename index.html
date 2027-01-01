@@ -149,14 +149,16 @@ function duesView(d) {
   const ring = `<svg width="104" height="104" viewBox="0 0 112 112" style="flex:none"><circle cx="56" cy="56" r="46" fill="none" stroke="#FBE7B0" stroke-width="12"/><circle cx="56" cy="56" r="46" fill="none" stroke="${C.in}" stroke-width="12" stroke-linecap="round" stroke-dasharray="${(pctPaid * c).toFixed(1)} ${c.toFixed(1)}" transform="rotate(-90 56 56)"/><text x="56" y="56" text-anchor="middle" font-size="22" fill="#1F2430" font-family="Huninn,sans-serif">${Math.round(pctPaid * 100)}%</text><text x="56" y="74" text-anchor="middle" font-size="11" fill="#6E7584">付了</text></svg>`;
   const pill = { done: "✓ 付了", carddone: "✓ 刷了", card: "💳 刷卡" };
   const tk = (x, isCard) => {
-    const cls = x.st === "card" || x.st === "carddone" ? "csub" : x.st;
-    const st = isCard ? (x.st === "done" ? "✓ 扣了" : "還沒扣") : pill[x.st] || (x.d ? "還沒付" : "扣款日還不知道");
+    const cls = x.st === "card" || x.st === "carddone" ? "csub" : x.st === "done" ? "done" : "todo";
+    // 卡費(2027-01-01):還沒對帳 → 錢還沒放 → 錢放好了 / 還差 → 扣了
+    const cardSt = { done: "✓ 扣了", funded: "✓ 錢放好了", short: `還差 ${nf(x.short || 0)}`, recon: "錢還沒放", norecon: "還沒對帳", todo: "帳單還沒到" };
+    const st = isCard ? cardSt[x.st] || "還沒扣" : pill[x.st] || (x.d ? "還沒付" : "扣款日還不知道");
     return `<div class="tk ${cls}"><div class="stub">${x.d ? `<span class="m">${+x.d.slice(5, 7)} 月</span><span class="dd">${+x.d.slice(8)}</span>` : `<span class="m">日期</span><span class="dd">?</span>`}</div>
       <div class="bd"><div><div class="n">${esc(x.n)}</div>${x.sub ? `<small>${esc(x.sub)}</small>` : ""}</div><div class="r"><span class="st">${st}</span><span class="a">${x.est ? "約 " : ""}${nf(x.a)}</span></div></div></div>`;
   };
   const part = (list, isCard) => {
     const c2 = isCard ? list : list.filter((x) => x.st === "done" || x.st === "todo");
-    const left = c2.filter((x) => x.st === "todo").reduce((a, x) => a + x.a, 0), paid = c2.filter((x) => x.st === "done").reduce((a, x) => a + x.a, 0);
+    const left = c2.filter((x) => x.st !== "done").reduce((a, x) => a + x.a, 0), paid = c2.filter((x) => x.st === "done").reduce((a, x) => a + x.a, 0);
     return `<div class="dsec"><span>${isCard ? "💳 卡費・自動扣款" : "🏠 固定支出"}</span><span>${data.isNow ? `還要 ${nf(left)}・` : ""}已付 ${nf(paid)}</span></div>${list.map((x) => tk(x, isCard)).join("")}`;
   };
   return `<section class="card du"><div class="hero">${ring}<div><div class="lab">${data.isNow ? "這個月還要付" : `${+ym.slice(5)} 月付出去的`}</div>
